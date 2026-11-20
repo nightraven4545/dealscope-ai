@@ -1,0 +1,4 @@
+# Manifest IDs and evaluator records depend on exact bytes.
+fixtures/** text eol=lf
+eval/*.jsonl text eol=lf
+eval/runs/*.json text eol=lf

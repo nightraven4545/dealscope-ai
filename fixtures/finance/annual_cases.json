@@ -1,0 +1,162 @@
+{
+  "description": "Fictional structured observations for the offline FXA demo. All amounts are invented test inputs in USD.",
+  "fixture_ticker": "FXA",
+  "facts": {
+    "us-gaap": {
+      "SalesRevenueNet": {
+        "units": {
+          "USD": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 100,
+              "accn": null,
+              "form": "Fixture annual report",
+              "filed": "2026-02-15",
+              "fy": 2025,
+              "fp": "FY"
+            },
+            {
+              "start": "2024-01-01",
+              "end": "2024-12-31",
+              "val": 80,
+              "accn": null,
+              "form": "Fixture annual report",
+              "filed": "2026-02-15",
+              "fy": 2025,
+              "fp": "FY"
+            },
+            {
+              "start": "2024-10-01",
+              "end": "2024-12-31",
+              "val": 19,
+              "accn": null,
+              "form": "Fixture annual report",
+              "filed": "2026-02-15",
+              "fy": 2025,
+              "fp": "FY"
+            }
+          ]
+        }
+      },
+      "GrossProfit": {
+        "units": {
+          "USD": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 25,
+              "accn": null,
+              "form": "Fixture annual report",
+              "filed": "2026-02-15",
+              "fy": 2025,
+              "fp": "FY"
+            }
+          ]
+        }
+      },
+      "OperatingIncomeLoss": {
+        "units": {
+          "USD": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 15,
+              "accn": null,
+              "form": "Fixture annual report",
+              "filed": "2026-02-15",
+              "fy": 2025,
+              "fp": "FY"
+            },
+            {
+              "start": "2024-01-01",
+              "end": "2024-12-31",
+              "val": -8,
+              "accn": null,
+              "form": "Fixture annual report",
+              "filed": "2026-02-15",
+              "fy": 2025,
+              "fp": "FY"
+            }
+          ]
+        }
+      },
+      "NetCashProvidedByUsedInOperatingActivities": {
+        "units": {
+          "USD": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 0,
+              "accn": null,
+              "form": "Fixture annual report",
+              "filed": "2026-02-15",
+              "fy": 2025,
+              "fp": "FY"
+            },
+            {
+              "start": "2024-01-01",
+              "end": "2024-12-31",
+              "val": 21,
+              "accn": null,
+              "form": "Fixture annual report",
+              "filed": "2026-02-15",
+              "fy": 2025,
+              "fp": "FY"
+            }
+          ]
+        }
+      },
+      "PaymentsToAcquirePropertyPlantAndEquipment": {
+        "units": {
+          "USD": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 8,
+              "accn": null,
+              "form": "Fixture annual report",
+              "filed": "2026-02-15",
+              "fy": 2025,
+              "fp": "FY"
+            },
+            {
+              "start": "2024-01-01",
+              "end": "2024-12-31",
+              "val": 6,
+              "accn": null,
+              "form": "Fixture annual report",
+              "filed": "2026-02-15",
+              "fy": 2025,
+              "fp": "FY"
+            }
+          ]
+        }
+      },
+      "InventoryNet": {
+        "units": {
+          "USD": [
+            {
+              "end": "2025-12-31",
+              "val": 125,
+              "accn": null,
+              "form": "Fixture annual report",
+              "filed": "2026-02-15",
+              "fy": 2025,
+              "fp": "FY"
+            },
+            {
+              "end": "2024-12-31",
+              "val": 110,
+              "accn": null,
+              "form": "Fixture annual report",
+              "filed": "2026-02-15",
+              "fy": 2025,
+              "fp": "FY"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# DealScope AI in 90 seconds
+
+Use a newly seeded fictional database with FXA selected and synthesis disabled. Open Overview before the clock starts. The first benchmark cell, two operand receipts, evidence passage, abstention and final export all come from this same dataset. The automated rehearsal follows these cues on disposable ports. [Start the fixture or run the timed rehearsal](../README.md#open-the-workbench-on-this-host)
+
+| Time | Action | Narration |
+|---|---|---|
+| 0–10 s | In **Overview**, point to the fixture label, snapshot date and companies. | “An analyst needs to trace every diligence finding back to its evidence. This is a fictional two-company walkthrough. The separate SEC reader covers four public industrial distributors.” |
+| 10–28 s | Open **Benchmarks**, then **FXA FY2025 Gross margin**. Show 25.00%, the actual dates, formula and both fictional receipts. | “This cell is computed in Python from gross profit and revenue. Each operand has its own receipt. In the SEC workbench those receipts carry the filing accession, original tag and source location.” |
+| 28–43 s | Press Escape. Under **Evidence**, use Keyword and ask **What inventory does the fixture company hold?** Open the pinned passage. | “Search returned a passage. I can replay the exact words, ‘The fixture company holds spare parts,’ and check its source version and character offsets before accepting it.” |
+| 43–55 s | Close the drawer, **Accept**, then ask **Can management provide the unpublished customer spreadsheet?** | “A public filing cannot supply this private record. The workbench leaves the question open for management.” |
+| 55–68 s | Open **Risks** and expand **customer concentration**. Show the two fiscal periods and the evidence gaps. | “The status calls for primary diligence. A gap in the filings gives us a question to investigate.” |
+| 68–90 s | Open **Brief**. Show the accepted passage, unresolved question and source log. Select **Export JSON**. | “Export checks the current evidence and review decisions again. This brief carries its citations. The evaluation packet shows which sources replay, how retrieval performed against proposed anchors, and which labels still need independent review.” |
+
+**Optional SEC substitution for the benchmark cue.** Pre-open MSM FY2025 FCF proxy on the retained reader. Show the period ending August 30, 2025 and the two source receipts, then return to the disposable fixture for review actions. Operating cash flow of USD 333,717,000 less cash PP&E purchases of USD 92,840,000 gives USD 240,877,000. The receipt identifies CIK 0001003078, accession 0001003078-25-000123, Form 10-K filed October 23, 2025. [Retained operands](http://127.0.0.1:8001/api/v1/benchmarks?tickers=MSM&years=2025&metrics=fcf_proxy) · [Filed statement](https://www.sec.gov/Archives/edgar/data/1003078/000100307825000123/msm-20250830.htm)
+
+The recorded 90.00 seconds measure the paced, automated fixture walkthrough from its ready Overview to the final cue. The browser test separately verifies that a changed review decision blocks export. The repository contains genuine M5 screenshots. [Screens and acceptance record](../PROGRESS.md#m5-acceptance-record--november-20-2026)

@@ -1,0 +1,36 @@
+{
+  "description": "Fictional companies and sample documents for the offline DealScope demo.",
+  "dataset_mode": "fixture",
+  "snapshot_id": "fx-v1",
+  "snapshot_date": "2026-11-20",
+  "companies": {
+    "FXA": {
+      "name": "Example Distribution A",
+      "filing": {
+        "id": "fxa-f25",
+        "source_version_id": "fxa-v1",
+        "form": "Fixture annual report",
+        "fiscal_year": 2025,
+        "period_end": "2025-12-31",
+        "filed_date": "2026-02-15",
+        "passage": {
+          "section_id": "fxa-item1",
+          "section": "Item 1. Business",
+          "chunk_id": "fxa-item1-p1",
+          "text": "The fixture company holds spare parts."
+        }
+      }
+    },
+    "FXB": {
+      "name": "Example Distribution B",
+      "filing": {
+        "id": "fxb-f25",
+        "source_version_id": "fxb-v1",
+        "form": "Fixture annual report",
+        "fiscal_year": 2025,
+        "period_end": "2025-06-30",
+        "filed_date": "2025-08-15"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+FROM web_image AS frontend
+FROM api_image
+COPY --from=frontend /usr/local/bin/node /usr/local/bin/node
+COPY --from=frontend /workspace/web /workspace/web
+RUN apt-get update && apt-get install -y --no-install-recommends chromium && rm -rf /var/lib/apt/lists/*
+ENV CHROME_BIN=/usr/bin/chromium
+WORKDIR /workspace/web
+CMD ["sh", "-ec", "node --test tests/browser-smoke.mjs && python -m pytest ../backend/tests/reviewer_browser.py -q -s"]

@@ -1,0 +1,60 @@
+name: Offline fixture acceptance
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.6-pg16-bookworm@sha256:ccc6e83d6e35e931dc7c5def2022729d5a6c370318d099181995567ff1fb4d6b
+        env:
+          POSTGRES_USER: dealscope
+          POSTGRES_DB: dealscope
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["127.0.0.1:5432:5432"]
+        options: --health-cmd "pg_isready -U dealscope -d dealscope" --health-interval 3s --health-timeout 3s --health-retries 25
+    env:
+      DATABASE_URL: postgresql+psycopg://dealscope@127.0.0.1:5432/dealscope
+      TEST_DATABASE_URL: postgresql+psycopg://dealscope@127.0.0.1:5432/postgres
+      DATASET_MODE: fixture
+      SYNTHESIS_ENABLED: "0"
+      SEC_USER_AGENT: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install locked dependencies and locate Chrome
+        run: |
+          python -m pip install uv==0.11.28
+          uv sync --project backend --frozen --no-install-project
+          echo "$GITHUB_WORKSPACE/backend/.venv/bin" >> "$GITHUB_PATH"
+          npm --prefix web ci --no-audit --no-fund
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          google-chrome --version
+      - name: Migrate and check the backend
+        working-directory: backend
+        run: |
+          alembic upgrade head
+          alembic current --check-heads
+          alembic check
+          ruff check .
+          python -m pytest -q -W error
+          python -m app.cli seed-fixtures
+      - name: Build and exercise the offline workbench
+        run: |
+          npm --prefix web run typecheck
+          npm --prefix web run build
+          (cd backend && exec python -m uvicorn app.main:app --host 127.0.0.1 --port 8000) > "$RUNNER_TEMP/api.log" 2>&1 &
+          api_pid=$!
+          (cd web && exec node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173 --strictPort) > "$RUNNER_TEMP/web.log" 2>&1 &
+          web_pid=$!
+          trap 'kill "$web_pid" "$api_pid" 2>/dev/null || true' EXIT
+          curl --retry 30 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:5173/api/v1/companies
+          WEB_URL=http://127.0.0.1:5173 npm --prefix web run test:ui
+          npm --prefix web run test:e2e

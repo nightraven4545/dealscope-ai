@@ -4,13 +4,16 @@ DealScope helps a diligence analyst trace a peer comparison to its financial inp
 
 The retained SEC cohort contains Fastenal, W.W. Grainger, MSC Industrial Direct and Applied Industrial Technologies. It covers eight original FY2024–FY2025 annual filings, one amendment and a FY2023–FY2025 financial panel as of November 20, 2026. Period labels use each issuer’s actual fiscal year-end. A separate fictional dataset supports the entire local walkthrough after dependency setup. [Data sources](DATA_SOURCES.md) · [Metric dictionary](docs/METRIC_DICTIONARY.md)
 
-## Open the workbench on this host
+## Local workbench links
+
+These are loopback URLs for this computer, not public app URLs. On GitHub, `127.0.0.1` points to the computer viewing the README. A URL responds only while its service is running. The native readers use ports `5173/8000` (`fx-v1`) and `5174/8001` (SEC). The Docker fixture uses ports `15176/18006` after the [Compose setup](#start-a-fresh-interactive-fixture) below. This repository has no hosted demo.
 
 | Dataset | Web | API | What to inspect |
 |---|---|---|---|
-| Original fictional demo | [5173](http://127.0.0.1:5173) | [8000 readiness](http://127.0.0.1:8000/api/v1/ready) | `fx-v1` has a replayable FXA passage. Financial mapping is unavailable on this historical fixture. |
-| Retained SEC reader | [5174](http://127.0.0.1:5174) | [8001 readiness](http://127.0.0.1:8001/api/v1/ready) | Open MSC FY2025 FCF proxy, inspect the two operands and compare its dated risk excerpts. |
-| Disposable finance-seeded fixture | Temporary loopback ports | Temporary database | Use the timed replay below for questions, acceptance, abstention and export. |
+| Original fictional demo | [5173](http://127.0.0.1:5173) | [8000 readiness](http://127.0.0.1:8000/api/v1/ready) | `fx-v1` has a replayable FXA passage. Financial mapping is unavailable on this historical fixture. Start it using the [native restart guide](README_START_HERE.md#restart-the-verified-native-demo-on-this-windows-host). |
+| Retained SEC reader | [5174](http://127.0.0.1:5174) | [8001 readiness](http://127.0.0.1:8001/api/v1/ready) | Open MSC FY2025 FCF proxy, inspect the two operands and compare its dated risk excerpts. Start it using the [SEC reader instructions](README_START_HERE.md#m2-on-native-windows). |
+| Fresh Docker Compose fixture | [15176](http://127.0.0.1:15176) | [18006 readiness](http://127.0.0.1:18006/api/v1/ready) | Run the Compose setup below, then select FXA under Company. |
+| Timed disposable replay | Temporary loopback ports | Temporary database | Use the timed replay below for questions, acceptance, abstention and export. |
 
 A question creates a query and pending findings. Use the disposable fixture for review exercises. On this Windows host, start in the project root with the running PostgreSQL cluster and installed Chrome.
 
